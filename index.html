@@ -105,7 +105,22 @@
   .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
   .opt{background:#fff;border:2px solid var(--line);color:var(--ink);border-radius:18px;padding:14px 10px;font-size:15px;line-height:1.25}
   .opt b{display:block;font-size:26px;margin-bottom:4px}
-  .opt.sel{border-color:var(--pink);background:#fff0f5;transform:scale(1.03)}
+  .opt{position:relative;overflow:hidden}
+  .opt .stamp{display:none}
+  .opt.crossed{background:#f4eef0;border-color:#e6d8dd;color:#b9a3ab;filter:grayscale(.9);transform:scale(.96) rotate(-1deg)}
+  .opt.crossed::after{content:"";position:absolute;left:8%;right:8%;top:50%;height:3px;background:var(--rose);border-radius:3px;
+                      transform:rotate(-12deg);animation:strike .35s ease-out}
+  .opt.crossed::before{content:"✗ already asked";position:absolute;right:6px;top:6px;font-size:10px;font-weight:800;color:var(--rose);
+                       border:1.5px solid var(--rose);border-radius:6px;padding:1px 5px;transform:rotate(8deg);background:#fff;opacity:.9}
+  @keyframes strike{from{right:92%}}
+  .theone{margin-top:14px;border:2.5px solid var(--pink);border-radius:20px;padding:16px 14px;background:#fff0f5;
+          opacity:0;transform:scale(.9);transition:all .5s cubic-bezier(.2,.9,.3,1.4);pointer-events:none}
+  .theone.show{opacity:1;transform:none;pointer-events:auto;animation:glow 1.8s ease-in-out infinite}
+  @keyframes glow{50%{box-shadow:0 0 0 6px rgba(255,111,156,.18)}}
+  .theone .t1{font-family:var(--hand);font-size:24px;color:var(--rose);font-weight:700}
+  .theone .t2{font-weight:700;margin:4px 0 10px;line-height:1.35}
+  .theone input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);outline:none;text-align:center;color:var(--ink)}
+  .theone input:focus{border-color:var(--pink)}
 
   #confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
   @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
@@ -178,7 +193,7 @@
   <section class="screen" data-step="4" id="s-puzzle">
     <div class="card">
       <div class="emoji"><span class="bounce">🧩</span></div>
-      <h2>tiny puzzle</h2>
+      <h2 id="puzzleTitle">tiny puzzle (1/2)</h2>
       <p class="sub">put the words in order. this is the whole point of the website.</p>
       <div class="slot" id="slot"></div>
       <div class="pool" id="pool"></div>
@@ -208,7 +223,7 @@
     <div class="card">
       <div class="emoji"><span class="bounce">🥺</span></div>
       <h2>will you forgive me?</h2>
-      <p class="sub">I brought ice cream (emotionally)</p>
+      <p class="sub">I bought you your favourite ice cream (Chocobite) 🍫🍦</p>
       <div class="btns">
         <button class="yes grow" data-next>yes 🍦</button>
         <button class="no" id="forgiveNo">no</button>
@@ -220,11 +235,13 @@
   <section class="screen" data-step="7" id="s-letter">
     <div class="letter">
       <p>Rushi,</p>
-      <p>I know you wanted to go out, and I know I didn't follow up. We both got busy, things got messy, and somewhere in between it started looking like I didn't care.</p>
+      <p>I know you wanted to go out, and the reason behind it was purely justified, real and important.<br>And I know I didn't follow up, and somewhere in between it started looking like I didn't care.</p>
       <p>That's the part I really need you to hear: it was <u>never</u> that. It was a confusion, and it's mine to fix, not yours to feel bad about.</p>
+      <p>I am very much aware that it was the first time you clearly told me that you wanted to go out, and I kinda missed it :”(</p>
+      <p>I care about you more than you might think and more than I'm quite afraid to admit &lt;3</p>
       <p>You're the first "morning" I send every day, the person I send ice cream to when she's sad, the one my intuition is weirdly tuned into. Not caring was never on the list.</p>
-      <p>I'll do better at following up. Properly, not "will call in some" 🙃</p>
-      <p class="sorry">Sorry babygirls<br>(you, Rachel &amp; Samatha) 🥺</p>
+      <p>I'll do better at following up. Properly, not just with "will call in some" but on an actual actual date..</p>
+      <p class="sorry">Sorry and I miss my babygirls<br>(YOU, Rachel &amp; Samatha) 🥺</p>
       <p class="sign">— yours, Dhaaivat<br><span style="font-size:19px">(the guy who's stuck with you, and happy about it)</span></p>
     </div>
     <div class="btns"><button class="yes" data-next>one last question →</button></div>
@@ -248,12 +265,17 @@
     <div class="card">
       <div class="emoji">🥳</div>
       <h1>YAYYYY</h1>
-      <p class="sub">okay, where are we going? (you pick, I'm not asking 4 times again)</p>
+      <p class="sub">okay, where are we going?<br>I already suggested these… and I'm <b>not</b> asking about them again 🙅‍♂️</p>
       <div class="opts" id="opts">
-        <button class="opt" data-v="Crystal for lunch"><b>🍽️</b>Crystal<br><span class="small">pure veg, as discussed</span></button>
-        <button class="opt" data-v="an MCD run"><b>🍟</b>MCD run</button>
-        <button class="opt" data-v="momos + ice cream"><b>🥟🍦</b>momos + ice cream</button>
-        <button class="opt" data-v="wherever you want, you choose"><b>💕</b>surprise me</button>
+        <button class="opt old"><b>🍽️</b>Crystal</button>
+        <button class="opt old"><b>🍟</b>MCD</button>
+        <button class="opt old"><b>🥟</b>momos</button>
+        <button class="opt old"><b>🛵</b>order in</button>
+      </div>
+      <div class="theone" id="theOne">
+        <div class="t1">✨ the only option left ✨</div>
+        <div class="t2">the place <u>you</u> were thinking of yesterday<br><span class="small">(and didn't tell me because I made you mad 🥲)</span></div>
+        <input id="placeIn" type="text" maxlength="80" placeholder="type it here… 👀" autocomplete="off">
       </div>
       <div class="btns"><button class="yes" id="sendBtn" disabled style="opacity:.5">tell him 💌</button></div>
       <p class="small">(opens WhatsApp with your answer ready to send)</p>
@@ -297,6 +319,7 @@
     setProgress(step);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (step === 4) buildPuzzle();
+    if (step === 9) crossOutOld();
   }
   const next = () => go(current + 1);
 
@@ -414,7 +437,7 @@
 
   // forgive "no": keeps changing its mind
   const forgiveNo = $('#forgiveNo');
-  const forgiveSteps = ['are you sure? 🥺', 'like REALLY sure?', 'think about the ice cream', 'last chance…', 'ok fine, yes 💕'];
+  const forgiveSteps = ['are you sure? 🥺', 'like REALLY sure?', 'think about the Chocobite 🍫', 'last chance…', 'ok fine, yes 💕'];
   let fi = 0;
   forgiveNo.addEventListener('click', () => {
     const scope = $('#s-forgive');
@@ -425,11 +448,20 @@
   });
 
   // word puzzle
-  const ANSWER = ['I', 'DO', 'CARE', 'ABOUT', 'YOU', 'SO', 'MUCH'];
+  const ROUNDS = [
+    { words: ['I', 'CARE', 'ABOUT', 'YOU', "YOU'RE", 'MINE'],
+      done: "“I care about you, you're mine.” 🥹 okay, one more…" },
+    { words: ['I', 'LOVE', 'YOU', 'MORE', "IT'S", 'NOT', 'A', 'COMPETITION'],
+      done: "“I love you more, it's not a competition.” and not following up? that was a mistake. mine. 🥺" },
+  ];
+  let round = 0, ANSWER = ROUNDS[0].words;
   const slot = $('#slot'), pool = $('#pool'), pReply = $('#puzzleReply');
   let solved = false;
   function buildPuzzle() {
     if (solved) return;
+    ANSWER = ROUNDS[round].words;
+    $('#puzzleTitle').textContent = `tiny puzzle (${round + 1}/${ROUNDS.length})`;
+    $('#s-puzzle .card').classList.remove('solved');
     slot.innerHTML = ''; pool.innerHTML = '';
     pReply.classList.remove('show');
     let words = [...ANSWER];
@@ -453,10 +485,14 @@
     if (got.join(' ') === ANSWER.join(' ')) {
       solved = true;
       card.classList.add('solved');
-      pReply.textContent = "exactly. not following up was a confusion, never a 'don't care' 🥺";
+      pReply.textContent = ROUNDS[round].done;
       pReply.classList.add('show');
       burst(50);
-      setTimeout(next, 3000);
+      if (round < ROUNDS.length - 1) {
+        setTimeout(() => { round++; solved = false; buildPuzzle(); }, 2600);
+      } else {
+        setTimeout(next, 3800);
+      }
     } else {
       card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
       pReply.textContent = "hmm, not quite. hint: it starts with 'I' 👀";
@@ -469,17 +505,27 @@
   $('#bigYes').addEventListener('click', () => { burst(160); setTimeout(() => burst(120), 400); next(); });
 
   // where
-  let choice = null;
-  const sendBtn = $('#sendBtn');
-  $$('#opts .opt').forEach(o => o.addEventListener('click', () => {
-    $$('#opts .opt').forEach(x => x.classList.remove('sel'));
-    o.classList.add('sel');
-    choice = o.dataset.v;
-    sendBtn.disabled = false; sendBtn.style.opacity = 1;
-  }));
+  const sendBtn = $('#sendBtn'), placeIn = $('#placeIn');
+  const OLD_MSGS = [
+    "nope. already asked about this one. not asking again 🙅‍♂️",
+    "crossed out. gone. we've moved on from this 🙃",
+    "this option has retired. it's only yours now 👀",
+  ];
+  let oldI = 0;
+  $$('#opts .old').forEach(o => o.addEventListener('click', () =>
+    popup('nuh uh', OLD_MSGS[oldI++ % OLD_MSGS.length], '🙅‍♂️', 'okay okay')));
+  function crossOutOld() {
+    $$('#opts .old').forEach((o, i) => setTimeout(() => o.classList.add('crossed'), 900 + i * 550));
+    setTimeout(() => $('#theOne').classList.add('show'), 900 + $$('#opts .old').length * 550 + 300);
+  }
+  placeIn.addEventListener('input', () => {
+    const ok = placeIn.value.trim().length > 0;
+    sendBtn.disabled = !ok; sendBtn.style.opacity = ok ? 1 : .5;
+  });
   sendBtn.addEventListener('click', () => {
-    if (!choice) return;
-    const msg = `YES I'll go out with you 💖\nLet's do ${choice}.\n\n(still hate you 🥰)`;
+    const place = placeIn.value.trim();
+    if (!place) return;
+    const msg = `YES I'll go out with you 💖\nThe place I was thinking of: ${place}\n\n(still hate you 🥰)`;
     burst(80);
     window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
   });
