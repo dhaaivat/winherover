@@ -1,0 +1,4 @@
+# private chat export, never commit
+*.zip
+WhatsApp Chat*
+.DS_Store

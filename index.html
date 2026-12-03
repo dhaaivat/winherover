@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>for rushi 💌</title>
+<meta name="description" content="my intuition says you should open this 🥺">
+<meta property="og:title" content="for rushi 💌">
+<meta property="og:description" content="my intuition says you should open this 🥺">
+<meta name="theme-color" content="#ffe4ec">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff4f1; --bg2:#ffe4ec; --ink:#4a2635; --soft:#8a5a6c;
+    --pink:#ff6f9c; --rose:#e2457a; --card:#ffffff; --line:#f6c9d6;
+    --hand:'Caveat', cursive; --body:'Nunito', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:var(--body); color:var(--ink);
+    background:radial-gradient(1200px 800px at 20% 0%, var(--bg2), transparent 60%),
+               radial-gradient(900px 700px at 100% 100%, #ffe9d9, transparent 60%), var(--bg);
+    min-height:100dvh; overflow-x:hidden;
+  }
+  #hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .fh{position:absolute;bottom:-40px;opacity:.55;animation:rise linear forwards;user-select:none}
+  @keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+
+  #progress{position:fixed;top:14px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:5;font-size:15px;transition:opacity .4s}
+  #progress span{filter:grayscale(1);opacity:.35;transition:all .4s}
+  #progress span.on{filter:none;opacity:1;transform:scale(1.15)}
+
+  main{position:relative;z-index:1;min-height:100dvh;display:grid;place-items:center;padding:56px 18px 28px}
+  .screen{display:none;width:min(440px,100%);text-align:center;animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
+  .screen.active{display:block}
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+
+  .card{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:28px 22px 24px;
+        box-shadow:0 14px 40px -18px rgba(226,69,122,.45)}
+  .emoji{font-size:64px;line-height:1;margin-bottom:6px}
+  .bounce{display:inline-block;animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+  h1,h2{font-family:var(--hand);font-weight:700;margin:6px 0 8px;line-height:1.05}
+  h1{font-size:46px} h2{font-size:36px}
+  p{margin:8px 0;line-height:1.5}
+  .sub{color:var(--soft);font-size:15px}
+  .small{font-size:13px;color:var(--soft)}
+
+  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px;min-height:56px;align-items:center}
+  button{font-family:var(--body);font-weight:800;font-size:17px;border:0;border-radius:999px;padding:13px 26px;cursor:pointer;
+         transition:transform .25s cubic-bezier(.2,.9,.3,1.4), background .2s, box-shadow .2s;touch-action:manipulation}
+  .yes{background:var(--pink);color:#fff;box-shadow:0 6px 0 var(--rose)}
+  .yes:active{transform:translateY(3px);box-shadow:0 3px 0 var(--rose)}
+  .no{background:#fff;color:var(--soft);border:2px solid var(--line)}
+  .ghost{background:var(--bg2);color:var(--rose)}
+  .runaway{position:fixed;z-index:20;transition:left .28s cubic-bezier(.2,.9,.3,1.3), top .28s cubic-bezier(.2,.9,.3,1.3)}
+
+  .reply{min-height:24px;margin-top:14px;font-family:var(--hand);font-size:25px;color:var(--rose);opacity:0;transition:opacity .3s}
+  .reply.show{opacity:1}
+
+  /* envelope */
+  .env{position:relative;width:220px;height:150px;margin:10px auto 18px;cursor:pointer}
+  .env .body{position:absolute;inset:0;background:#ffc2d4;border-radius:10px;box-shadow:0 12px 30px -14px rgba(226,69,122,.6)}
+  .env .flap{position:absolute;left:0;right:0;top:0;height:0;border-left:110px solid transparent;border-right:110px solid transparent;
+             border-top:86px solid #ff9fbd;transform-origin:top;transition:transform .6s;z-index:3}
+  .env .seal{position:absolute;left:50%;top:60px;transform:translate(-50%,-50%);font-size:34px;z-index:4;transition:opacity .3s}
+  .env .paper{position:absolute;left:14px;right:14px;top:14px;height:110px;background:#fff;border-radius:6px;z-index:2;
+              transition:transform .7s .25s;display:grid;place-items:center;font-family:var(--hand);font-size:24px;color:var(--rose)}
+  .env .front{position:absolute;inset:0;border-radius:10px;z-index:3;
+              background:linear-gradient(to top right,#ffb3c9 50%,transparent 50.5%) left/50% 100% no-repeat,
+                         linear-gradient(to top left,#ffb3c9 50%,transparent 50.5%) right/50% 100% no-repeat}
+  .env.open .flap{transform:rotateX(180deg);z-index:1}
+  .env.open .seal{opacity:0}
+  .env.open .paper{transform:translateY(-70px)}
+
+  /* word puzzle */
+  .slot{min-height:58px;border:2px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:14px 0 10px;background:#fff9fb}
+  .slot:empty::before{content:"tap the words in order ✨";color:#c9a1af;font-size:14px}
+  .pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:44px}
+  .chip{font-family:var(--body);font-weight:800;font-size:15px;padding:9px 14px;border-radius:12px;background:var(--bg2);color:var(--rose);border:2px solid var(--line);box-shadow:none}
+  .chip.placed{background:var(--pink);color:#fff;border-color:var(--pink)}
+  .shake{animation:shake .45s}
+  @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+  .solved .slot{border-style:solid;border-color:var(--pink);background:#fff0f5}
+
+  /* letter */
+  .letter{text-align:left;background:#fffdf8;background-image:repeating-linear-gradient(transparent 0 31px,#f7dfe6 31px 32px);
+          border:2px solid var(--line);border-radius:18px;padding:20px 20px 18px;font-family:var(--hand);font-size:24px;line-height:32px;
+          box-shadow:0 14px 40px -18px rgba(226,69,122,.45)}
+  .letter p{margin:0 0 32px;line-height:32px}
+  .letter .sorry{font-size:30px;color:var(--rose);font-weight:700;text-align:center;margin:6px 0 24px}
+  .letter .sign{text-align:right;margin:0}
+
+  /* modal */
+  #modal{position:fixed;inset:0;background:rgba(74,38,53,.35);backdrop-filter:blur(3px);display:none;place-items:center;z-index:50;padding:20px}
+  #modal.show{display:grid}
+  #modal .card{max-width:330px;animation:pop .4s cubic-bezier(.2,.9,.3,1.5)}
+  #modal .emoji{font-size:54px}
+  #modal h2{font-size:32px}
+
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .opt{background:#fff;border:2px solid var(--line);color:var(--ink);border-radius:18px;padding:14px 10px;font-size:15px;line-height:1.25}
+  .opt b{display:block;font-size:26px;margin-bottom:4px}
+  .opt.sel{border-color:var(--pink);background:#fff0f5;transform:scale(1.03)}
+
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+  @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<div id="hearts" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="progress" aria-hidden="true"></div>
+
+<main>
+
+  <!-- 0. intro -->
+  <section class="screen active" data-step="0" id="s-intro">
+    <div class="card">
+      <h1>hi rushi 🥺</h1>
+      <p class="sub">my intuition says you're a little bit mad at me.<br>(it's never wrong about you, sadly)</p>
+      <div class="env" id="env" role="button" aria-label="open the envelope">
+        <div class="body"></div>
+        <div class="paper">for you 💌</div>
+        <div class="front"></div>
+        <div class="flap"></div>
+        <div class="seal">💗</div>
+      </div>
+      <p class="small">tap the envelope</p>
+    </div>
+  </section>
+
+  <!-- 1. mad? -->
+  <section class="screen" data-step="1" id="s-mad">
+    <div class="card">
+      <div class="emoji"><span class="bounce">😶</span></div>
+      <h2>first things first…<br>are you still mad at me?</h2>
+      <div class="btns">
+        <button class="yes" data-r="fair. completely fair. that's why I built you a whole website 🥺">yes 😤</button>
+        <button class="yes" data-r="🤏 this much? okay okay, let's make it zero">a little 🤏</button>
+        <button class="no" data-r="hmm… my intuition says otherwise 🤨 (but I'll take it)">no</button>
+      </div>
+      <div class="reply"></div>
+    </div>
+  </section>
+
+  <!-- 2. do you love me -->
+  <section class="screen" data-step="2" id="s-love">
+    <div class="card">
+      <div class="emoji"><span class="bounce">🥰</span></div>
+      <h2>do you love me?</h2>
+      <p class="sub">be honest. (there is only one honest answer)</p>
+      <div class="btns">
+        <button class="yes grow" data-next>yes 💕</button>
+        <button class="no runaway-me">no</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. intuition -->
+  <section class="screen" data-step="3" id="s-intuition">
+    <div class="card">
+      <div class="emoji"><span class="bounce">🔮</span></div>
+      <h2>is my intuition always right when it comes to you?</h2>
+      <div class="btns">
+        <button class="yes" data-r="intuition back at it againnnn 😌">yes</button>
+        <button class="yes" data-r="correct answer. you're learning 🙂‍↔️">obviously yes</button>
+      </div>
+      <div class="reply"></div>
+    </div>
+  </section>
+
+  <!-- 4. word puzzle -->
+  <section class="screen" data-step="4" id="s-puzzle">
+    <div class="card">
+      <div class="emoji"><span class="bounce">🧩</span></div>
+      <h2>tiny puzzle</h2>
+      <p class="sub">put the words in order. this is the whole point of the website.</p>
+      <div class="slot" id="slot"></div>
+      <div class="pool" id="pool"></div>
+      <div class="btns" style="margin-top:14px">
+        <button class="ghost" id="resetWords">reset</button>
+      </div>
+      <div class="reply" id="puzzleReply"></div>
+    </div>
+  </section>
+
+  <!-- 5. hate you -->
+  <section class="screen" data-step="5" id="s-hate">
+    <div class="card">
+      <div class="emoji"><span class="bounce">😒</span></div>
+      <h2>"hate you 🥰"</h2>
+      <p class="sub">reply correctly:</p>
+      <div class="btns">
+        <button class="yes" data-r="wrong-ish. it's hate you MORE 😤 (I'll allow it)">hate you</button>
+        <button class="yes" data-r="no I hate you MORE more 🥰">hate you more 🥰</button>
+      </div>
+      <div class="reply"></div>
+    </div>
+  </section>
+
+  <!-- 6. forgive -->
+  <section class="screen" data-step="6" id="s-forgive">
+    <div class="card">
+      <div class="emoji"><span class="bounce">🥺</span></div>
+      <h2>will you forgive me?</h2>
+      <p class="sub">I brought ice cream (emotionally)</p>
+      <div class="btns">
+        <button class="yes grow" data-next>yes 🍦</button>
+        <button class="no" id="forgiveNo">no</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. letter -->
+  <section class="screen" data-step="7" id="s-letter">
+    <div class="letter">
+      <p>Rushi,</p>
+      <p>I know you wanted to go out, and I know I didn't follow up. We both got busy, things got messy, and somewhere in between it started looking like I didn't care.</p>
+      <p>That's the part I really need you to hear: it was <u>never</u> that. It was a confusion, and it's mine to fix, not yours to feel bad about.</p>
+      <p>You're the first "morning" I send every day, the person I send ice cream to when she's sad, the one my intuition is weirdly tuned into. Not caring was never on the list.</p>
+      <p>I'll do better at following up. Properly, not "will call in some" 🙃</p>
+      <p class="sorry">Sorry babygirls<br>(you, Rachel &amp; Samatha) 🥺</p>
+      <p class="sign">— yours, Dhaaivat<br><span style="font-size:19px">(the guy who's stuck with you, and happy about it)</span></p>
+    </div>
+    <div class="btns"><button class="yes" data-next>one last question →</button></div>
+  </section>
+
+  <!-- 8. the ask -->
+  <section class="screen" data-step="8" id="s-ask">
+    <div class="card">
+      <div class="emoji"><span class="bounce">💐</span></div>
+      <h1>would you please go out with me?</h1>
+      <p class="sub">for real this time. I'm following up. this is me following up.</p>
+      <div class="btns">
+        <button class="yes grow" id="bigYes">YES 💖</button>
+        <button class="no runaway-me">no</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. where -->
+  <section class="screen" data-step="9" id="s-where">
+    <div class="card">
+      <div class="emoji">🥳</div>
+      <h1>YAYYYY</h1>
+      <p class="sub">okay, where are we going? (you pick, I'm not asking 4 times again)</p>
+      <div class="opts" id="opts">
+        <button class="opt" data-v="Crystal for lunch"><b>🍽️</b>Crystal<br><span class="small">pure veg, as discussed</span></button>
+        <button class="opt" data-v="an MCD run"><b>🍟</b>MCD run</button>
+        <button class="opt" data-v="momos + ice cream"><b>🥟🍦</b>momos + ice cream</button>
+        <button class="opt" data-v="wherever you want, you choose"><b>💕</b>surprise me</button>
+      </div>
+      <div class="btns"><button class="yes" id="sendBtn" disabled style="opacity:.5">tell him 💌</button></div>
+      <p class="small">(opens WhatsApp with your answer ready to send)</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- popup -->
+<div id="modal" role="dialog" aria-modal="true">
+  <div class="card">
+    <div class="emoji" id="mEmoji">😌</div>
+    <h2 id="mTitle">oops</h2>
+    <p id="mText"></p>
+    <div class="btns"><button class="yes" id="mClose">okay fine 🙄</button></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const screens = $$('.screen');
+  const TOTAL_Q = 8;
+
+  // progress hearts
+  const prog = $('#progress');
+  for (let i = 1; i <= TOTAL_Q; i++) prog.insertAdjacentHTML('beforeend', '<span>💗</span>');
+  const setProgress = n => {
+    $$('span', prog).forEach((s, i) => s.classList.toggle('on', i < n));
+    prog.style.opacity = n > 0 && n <= TOTAL_Q ? 1 : 0;
+  };
+  setProgress(0);
+
+  let current = 0;
+  function go(step) {
+    // put any escaped runaway buttons back in their cards
+    $$('.runaway').forEach(b => { b.classList.remove('runaway'); b.style.left = b.style.top = ''; });
+    screens.forEach(s => s.classList.toggle('active', +s.dataset.step === step));
+    current = step;
+    setProgress(step);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (step === 4) buildPuzzle();
+  }
+  const next = () => go(current + 1);
+
+  // floating background hearts
+  const HE = ['💗','💕','💖','🌸','💞','🤍'];
+  const heartsBox = $('#hearts');
+  function spawnHeart() {
+    const h = document.createElement('span');
+    h.className = 'fh';
+    h.textContent = HE[Math.random() * HE.length | 0];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = 14 + Math.random() * 22 + 'px';
+    h.style.animationDuration = 7 + Math.random() * 7 + 's';
+    heartsBox.appendChild(h);
+    setTimeout(() => h.remove(), 15000);
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(spawnHeart, 700);
+
+  // popup
+  const modal = $('#modal');
+  let afterModal = null;
+  function popup(title, text, emoji = '😌', btn = 'okay fine 🙄', then = null) {
+    $('#mTitle').textContent = title;
+    $('#mText').textContent = text;
+    $('#mEmoji').textContent = emoji;
+    $('#mClose').textContent = btn;
+    afterModal = then;
+    openedAt = Date.now();
+    modal.classList.add('show');
+  }
+  let openedAt = 0;
+  $('#mClose').addEventListener('click', () => {
+    if (Date.now() - openedAt < 450) return; // ignore the same tap that opened it
+    modal.classList.remove('show');
+    const fn = afterModal; afterModal = null;
+    if (fn) fn();
+  });
+
+  // intro envelope
+  const env = $('#env');
+  env.addEventListener('click', () => {
+    if (env.classList.contains('open')) return;
+    env.classList.add('open');
+    burst(40);
+    setTimeout(next, 1300);
+  });
+
+  // generic "answer → reply → next"
+  $$('.screen').forEach(sc => {
+    const reply = $('.reply', sc);
+    $$('button[data-r]', sc).forEach(b => b.addEventListener('click', () => {
+      if (sc.dataset.done) return;
+      sc.dataset.done = 1;
+      reply.textContent = b.dataset.r;
+      reply.classList.add('show');
+      setTimeout(next, 1900);
+    }));
+  });
+  $$('button[data-next]').forEach(b => b.addEventListener('click', () => { burst(30); next(); }));
+
+  // the un-clickable "no"
+  const STUCK = [
+    ['oops', "looks like ur stuck with me 😌", '😌'],
+    ['nice try babygirl', "that button doesn't work for you. only yes works.", '🙂‍↔️'],
+    ['hmm', "intuition says that was a misclick", '🔮'],
+    ['error 404', "'no' not found. please try 'yes'", '🤖'],
+    ['update', "Rachel & Samatha already voted yes btw", '🗳️'],
+    ['awww', "you're stuck with me. permanently. no refunds.", '🫶'],
+  ];
+  let stuckI = 0;
+  const nextStuck = () => STUCK[stuckI++ % STUCK.length];
+
+  function moveAway(btn) {
+    const r = btn.getBoundingClientRect();
+    if (!btn.classList.contains('runaway')) {
+      btn.style.left = r.left + 'px'; btn.style.top = r.top + 'px';
+      btn.classList.add('runaway');
+      void btn.offsetWidth;
+    }
+    const pad = 16, w = r.width, h = r.height;
+    const maxX = innerWidth - w - pad, maxY = innerHeight - h - pad;
+    let x, y, tries = 0;
+    do {
+      x = pad + Math.random() * Math.max(1, maxX - pad);
+      y = 60 + Math.random() * Math.max(1, maxY - 60);
+      tries++;
+    } while (tries < 20 && Math.hypot(x - r.left, y - r.top) < 120);
+    btn.style.left = x + 'px'; btn.style.top = y + 'px';
+  }
+  function growYes(scope) {
+    const y = $('.grow', scope);
+    if (!y) return;
+    const s = Math.min(1.7, (parseFloat(y.dataset.s) || 1) + 0.12);
+    y.dataset.s = s;
+    y.style.transform = `scale(${s})`;
+  }
+
+  $$('.runaway-me').forEach(btn => {
+    const scope = btn.closest('.screen');
+    let hoverDodges = 0;
+    // desktop: dodge on hover a couple of times
+    btn.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse' && hoverDodges < 3) { hoverDodges++; moveAway(btn); growYes(scope); }
+    });
+    // any actual attempt: never registers as "no"
+    const attempt = e => {
+      e.preventDefault(); e.stopPropagation();
+      const [t, m, em] = nextStuck();
+      growYes(scope);
+      popup(t, m, em, 'okay fine 🙄', () => moveAway(btn));
+    };
+    btn.addEventListener('pointerdown', attempt);
+    btn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
+  });
+
+  // forgive "no": keeps changing its mind
+  const forgiveNo = $('#forgiveNo');
+  const forgiveSteps = ['are you sure? 🥺', 'like REALLY sure?', 'think about the ice cream', 'last chance…', 'ok fine, yes 💕'];
+  let fi = 0;
+  forgiveNo.addEventListener('click', () => {
+    const scope = $('#s-forgive');
+    if (fi >= forgiveSteps.length) { burst(30); next(); return; }
+    growYes(scope);
+    const [t, m, em] = nextStuck();
+    popup(t, m, em, 'okay fine 🙄', () => { forgiveNo.textContent = forgiveSteps[fi++]; });
+  });
+
+  // word puzzle
+  const ANSWER = ['I', 'DO', 'CARE', 'ABOUT', 'YOU', 'SO', 'MUCH'];
+  const slot = $('#slot'), pool = $('#pool'), pReply = $('#puzzleReply');
+  let solved = false;
+  function buildPuzzle() {
+    if (solved) return;
+    slot.innerHTML = ''; pool.innerHTML = '';
+    pReply.classList.remove('show');
+    let words = [...ANSWER];
+    do { words.sort(() => Math.random() - .5); } while (words.join() === ANSWER.join());
+    words.forEach(w => {
+      const c = document.createElement('button');
+      c.className = 'chip'; c.textContent = w;
+      c.addEventListener('click', () => {
+        if (solved) return;
+        if (c.parentElement === pool) { slot.appendChild(c); c.classList.add('placed'); }
+        else { pool.appendChild(c); c.classList.remove('placed'); }
+        check();
+      });
+      pool.appendChild(c);
+    });
+  }
+  function check() {
+    if (pool.children.length) return;
+    const got = $$('.chip', slot).map(c => c.textContent);
+    const card = $('#s-puzzle .card');
+    if (got.join(' ') === ANSWER.join(' ')) {
+      solved = true;
+      card.classList.add('solved');
+      pReply.textContent = "exactly. not following up was a confusion, never a 'don't care' 🥺";
+      pReply.classList.add('show');
+      burst(50);
+      setTimeout(next, 3000);
+    } else {
+      card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      pReply.textContent = "hmm, not quite. hint: it starts with 'I' 👀";
+      pReply.classList.add('show');
+    }
+  }
+  $('#resetWords').addEventListener('click', buildPuzzle);
+
+  // big yes
+  $('#bigYes').addEventListener('click', () => { burst(160); setTimeout(() => burst(120), 400); next(); });
+
+  // where
+  let choice = null;
+  const sendBtn = $('#sendBtn');
+  $$('#opts .opt').forEach(o => o.addEventListener('click', () => {
+    $$('#opts .opt').forEach(x => x.classList.remove('sel'));
+    o.classList.add('sel');
+    choice = o.dataset.v;
+    sendBtn.disabled = false; sendBtn.style.opacity = 1;
+  }));
+  sendBtn.addEventListener('click', () => {
+    if (!choice) return;
+    const msg = `YES I'll go out with you 💖\nLet's do ${choice}.\n\n(still hate you 🥰)`;
+    burst(80);
+    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+  });
+
+  // confetti hearts
+  const cv = $('#confetti'), ctx = cv.getContext('2d');
+  let parts = [], raf = null;
+  const fit = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; };
+  fit(); addEventListener('resize', fit);
+  const COLORS = ['#ff6f9c', '#e2457a', '#ffb3c9', '#ffd166', '#c77dff', '#ffffff'];
+  function burst(n) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const d = devicePixelRatio;
+    for (let i = 0; i < n; i++) {
+      parts.push({
+        x: innerWidth / 2 * d, y: innerHeight * .45 * d,
+        vx: (Math.random() - .5) * 16 * d, vy: (-Math.random() * 14 - 4) * d,
+        s: (6 + Math.random() * 8) * d, c: COLORS[Math.random() * COLORS.length | 0],
+        r: Math.random() * 6, vr: (Math.random() - .5) * .3, life: 0, heart: Math.random() < .5
+      });
+    }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function drawHeart(s) {
+    ctx.beginPath();
+    ctx.moveTo(0, s * .3);
+    ctx.bezierCurveTo(-s, -s * .4, -s * .4, -s, 0, -s * .45);
+    ctx.bezierCurveTo(s * .4, -s, s, -s * .4, 0, s * .3);
+    ctx.fill();
+  }
+  function tick() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const d = devicePixelRatio;
+    parts = parts.filter(p => p.y < cv.height + 40 && p.life < 260);
+    parts.forEach(p => {
+      p.life++; p.vy += .35 * d; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      p.heart ? drawHeart(p.s) : ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      ctx.restore();
+    });
+    raf = parts.length ? requestAnimationFrame(tick) : (ctx.clearRect(0, 0, cv.width, cv.height), null);
+  }
+})();
+</script>
+</body>
+</html>
